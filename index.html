@@ -1,0 +1,128 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Calendar Widget</title>
+<style>
+    body {
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family:  "Pacifico", cursive;
+        text-decoration:solid;
+    }
+
+    .calendar-container {
+        background: #F3E9D7;
+        background-image: url(bei.jpg);
+        background-size: cover;
+        padding: 25px;
+        border: 5px solid #705041;
+        border-radius: 25px;
+        width: 390px;
+        height: auto;
+        text-align: center;
+    }
+
+    .month {
+        font-size: 28px;
+        font-weight: bold;
+        color: #7A553A;
+        margin-bottom: 5px;
+    }
+
+    .year {
+        font-size: 16px;
+        color: #7A553A;
+        margin-bottom: 15px;
+    }
+
+    .days {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 10px;
+        font-size: 14px;
+        color: #7A553A;
+        margin-bottom: 10px;
+    }
+
+    .dates {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 10px;
+        font-size: 14px;
+        color: #7A553A;
+    }
+
+    .date {
+        padding: 5px;
+        border-radius: 8px;
+    }
+
+    .today {
+        background: #ffffff;
+        color: #3B2A22;
+        border-radius: 12%;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="calendar-container">
+    <div class="month" id="month"></div>
+    <div class="year" id="year"></div>
+
+    <div class="days">
+        <div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div>
+    </div>
+
+    <div class="dates" id="dates"></div>
+</div>
+
+<script>
+const monthEl = document.getElementById("month");
+const yearEl = document.getElementById("year");
+const datesEl = document.getElementById("dates");
+
+const date = new Date();
+
+const months = [
+    "JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE",
+    "JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"
+];
+
+const currentMonth = date.getMonth();
+const currentYear = date.getFullYear();
+
+monthEl.innerText = months[currentMonth];
+yearEl.innerText = currentYear;
+
+// Get first day of month
+const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+
+// Get number of days
+const lastDate = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+// Empty spaces before start
+for(let i = 0; i < firstDay; i++) {
+    const empty = document.createElement("div");
+    datesEl.appendChild(empty);
+}
+
+// Add dates
+for(let i = 1; i <= lastDate; i++) {
+    const day = document.createElement("div");
+    day.classList.add("date");
+    day.innerText = i;
+
+    if(i === date.getDate()) {
+        day.classList.add("today");
+    }
+
+    datesEl.appendChild(day);
+}
+</script>
+
+</body>
+</html>
